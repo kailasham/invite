@@ -29,6 +29,10 @@
 #devotional-toggle .audio-on,#devotional-toggle[aria-pressed="true"] .audio-off{display:none}#devotional-toggle[aria-pressed="true"] .audio-on{display:block}
 @media(min-width:940px){#devotional-toggle{right:max(18px,calc((100vw - 900px)/2))}}
 </style>
+<style>
+#rsvp{max-width:760px;margin:30px auto 0;padding:30px 24px 24px;border:3px double #cba36a;border-radius:11px;background:radial-gradient(ellipse at top,#472638,#291625 75%);box-shadow:0 10px 30px #0003;scroll-margin-top:18px}
+#rsvp .rsvp-seal{font-size:40px;line-height:1.4;color:#e8c68a;margin-bottom:10px}#rsvp h2{color:#f1d39a}#rsvp .rsvp-copy{color:#f4e4d1;max-width:480px;margin:12px auto 20px;font-style:italic}#rsvp .rsvp-links{display:grid;gap:12px;max-width:360px;margin:22px auto 18px}#rsvp .rsvp-contact{display:flex;align-items:center;justify-content:center;min-height:44px;padding:12px;border:1px solid #bd965e;color:#f3d7a3;border-radius:4px;text-decoration:none;font:500 14px/1.4 system-ui,sans-serif}#rsvp .rsvp-small{color:#d8bb95;font:12px/1.6 system-ui,sans-serif}#rsvp .rsvp-blessing{color:#dfbd80;font-style:italic;margin:14px auto 0}@media(max-width:780px){#rsvp{margin-left:16px;margin-right:16px}}
+</style>
 </head>
 <body>
 <dialog id="welcome" aria-labelledby="welcome-title">
@@ -46,13 +50,17 @@
  <g mask="url(#behind-portrait)"><circle cx="480" cy="601" r="158" fill="url(#aura)"/><circle cx="480" cy="601" r="141" fill="none" stroke="#fbd185" stroke-width="3" opacity=".9" class="halo-outline"/><circle cx="480" cy="601" r="98" fill="none" stroke="#fbd185" stroke-width="1.5" opacity=".8" class="halo-outline"/><g class="mantra-spin"><image href="assets/mantra-ring.png" x="330" y="451" width="300" height="300"/></g></g>
  </svg>
  <div class="scenic-caption"><blockquote>With You as Lord above my head,<br>what sorrow can ever reach me?</blockquote>
- <p class="pill">Anantam Anant Shukrana Guru Ji!</p></div>
+ <p class="pill">Satsang with music &amp; kirtan</p></div>
  <div class="scene-divider" aria-hidden="true"><span></span>✦<span></span></div>
  </section>
  <section class="message"><div class="ornament" aria-hidden="true"><span></span>✦<span></span></div><h2>Jai Guru Ji</h2><p>With Guru Ji’s grace and blessings, we warmly invite you to join us for an evening of devotion, divine music, kirtan and spiritual togetherness.</p></section>
  <section class="paper" id="date-time"><p class="eyebrow">THE BLESSED OCCASION</p><p class="day">Tuesday</p><div class="date" aria-hidden="true">22</div><h2><span class="sr-only">22 </span>December 2026</h2><p class="time"><time datetime="2026-12-22T16:00:00+05:30">4:00 PM IST</time></p><div class="ornament" aria-hidden="true"><span></span>◆<span></span></div><a class="darkbtn" href="satsang.ics?v=2" download>Add to Calendar</a><a class="plainlink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Guru+Ji%27s+Satsang&amp;dates=20261222T103000Z%2F20261222T103000Z&amp;ctz=Asia%2FKolkata&amp;location=Kailasham+Bungalow+36%2C+Phase+1%2C+Golden+City%2C+Jatkhedi%2C+Hoshangabad+Road%2C+Bhopal&amp;details=Exact+Google+Maps+location%3A+https%3A%2F%2Fmaps.app.goo.gl%2FVEfz3PSfzcr5ZcDo7%3Fg_st%3Dic" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a><p class="fine">Start time only; end time not specified.</p></section>
  <section class="count" id="countdown" hidden><p class="eyebrow">COUNTING DOWN TO SATSANG</p><div class="digits" id="digits"><div><strong id="days">–</strong><span>Days</span></div><div><strong id="hours">–</strong><span>Hours</span></div><div><strong id="minutes">–</strong><span>Minutes</span></div><div><strong id="seconds">–</strong><span>Seconds</span></div></div><p id="arrived" hidden>Jai Guru Ji. The blessed time for our Satsang has arrived.</p></section>
  <section class="paper venue" id="venue"><p class="eyebrow">WITH LOVE, AT</p><h2>Kailasham<br>Bungalow 36</h2><address>Phase 1, Golden City, Jatkhedi<br>Hoshangabad Road, Bhopal</address><a class="darkbtn" href="https://maps.app.goo.gl/VEfz3PSfzcr5ZcDo7?g_st=ic" target="_blank" rel="noopener noreferrer">Get Directions ↗</a><button class="plainlink js-only" data-copy="address" hidden>Copy Address</button></section>
+ <section id="rsvp" aria-labelledby="rsvp-title" hidden>
+ <div class="rsvp-seal" aria-hidden="true">ੴ</div><p class="eyebrow">WITH LOVE &amp; DEVOTION</p><h2 id="rsvp-title">Grace Us With Your Presence</h2><p class="rsvp-copy">We look forward to sharing Guru Ji’s divine blessings with you and your family.</p><div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
+ <div class="rsvp-links"><a id="rsvp-form-link" class="gold" target="_blank" rel="noopener noreferrer" hidden>🙏 RSVP to the Satsang</a><a id="rsvp-whatsapp-link" class="rsvp-contact" target="_blank" rel="noopener noreferrer" hidden>Contact Sewadaar on WhatsApp ↗</a></div>
+ <p class="rsvp-small">Kindly RSVP once per family or group. For any questions, contact the Sewadaar on WhatsApp.</p><p class="rsvp-blessing">Jai Guru Ji</p></section>
  <section class="message closing"><p>Invited by Gurujii Sangat<br>Sewadaar – Gurujii Sangat</p><div class="ornament" aria-hidden="true"><span></span>❦<span></span></div><h2>May all beings be happy</h2><p>Jai Guru Ji<br>Shukrana Guru Ji</p><button class="gold js-only" data-share hidden>Share Invitation</button><button class="subtle js-only" data-whatsapp hidden>Share on WhatsApp</button><button class="subtle js-only" data-copy="link" hidden>Copy Invitation Link</button><a class="subtle" href="assets/invitation.jpg" download="Guru-Ji-Satsang-Invitation.jpg">Download Invitation Card</a></section>
 </main>
 <p id="notice" role="status" hidden></p>
@@ -130,6 +138,26 @@
  document.addEventListener('DOMContentLoaded',function(){if(!welcome.open)reveal();});
  // Attempt playback on every new page visit. If blocked, retry on interaction.
  start(false);
+})();
+</script>
+
+<script>
+(function(){
+  // Only the public responder URL belongs here; never use the form editor URL or private sheet URL.
+  const FORM_URL = 'https://forms.gle/52x7oN82HyYn3CJw8'; // paste the published Google Forms responder link between the quotes
+  const WHATSAPP_NUMBER = '919425173454'; // optional public host number, country code + digits only (no +)
+  const section=document.getElementById('rsvp');
+  const form=document.getElementById('rsvp-form-link');
+  const wa=document.getElementById('rsvp-whatsapp-link');
+  try {
+    const u=new URL(FORM_URL);
+    if(u.protocol==='https:' && (u.hostname==='forms.gle' || (u.hostname==='docs.google.com' && /\/forms\//.test(u.pathname) && /\/viewform\/?$/.test(u.pathname)))){
+      form.href=u.href;form.hidden=false;section.hidden=false;
+    }
+  } catch(_){}
+  if(/^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER)){
+    wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Jai Guru Ji 🙏 I have a question about the Kailasham Satsang on 22 December.');wa.hidden=false;section.hidden=false;
+  }
 })();
 </script>
 
