@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Guru Ji Satsang//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:guruji-satsang-20261222@invitation
+DTSTAMP:20261210T000000Z
+DTSTART:20261222T103000Z
+SUMMARY:Guru Ji’s Satsang
+LOCATION:Kailasham Bungalow 36\, Phase 1\, Golden City\, Jatkhedi\,
+ Hoshangabad Road\, Bhopal
+END:VEVENT
+END:VCALENDAR
