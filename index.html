@@ -22,6 +22,13 @@
 <link rel="icon" href="assets/om.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="script.js" defer></script>
+<style>
+/* Discreet devotional audio control; independent of existing site styles. */
+#devotional-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d3ae70;border-radius:999px;min-height:46px;padding:8px 13px;background:#261322f5;color:#f3d7a3;box-shadow:0 3px 16px #0005;font:500 12px/1.2 system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#devotional-toggle svg{width:20px;height:20px;flex:none}#devotional-toggle[aria-pressed="true"]{background:#513322;color:#ffe7b8}#devotional-toggle[hidden]{display:none!important}
+#devotional-toggle .audio-on,#devotional-toggle[aria-pressed="true"] .audio-off{display:none}#devotional-toggle[aria-pressed="true"] .audio-on{display:block}
+@media(min-width:940px){#devotional-toggle{right:max(18px,calc((100vw - 900px)/2))}}
+</style>
 </head>
 <body>
 <dialog id="welcome" aria-labelledby="welcome-title">
@@ -50,4 +57,80 @@
 </main>
 <p id="notice" role="status" hidden></p>
 <nav class="actions" aria-label="Quick actions"><a href="https://maps.app.goo.gl/VEfz3PSfzcr5ZcDo7?g_st=ic" target="_blank" rel="noopener noreferrer">⌖ Directions</a><a href="satsang.ics?v=2" download>▣ Calendar</a><button data-share class="js-only" hidden>↗ Share</button></nav>
+
+<audio id="devotional-audio" preload="none" loop src="ik-onkar.mp3"></audio>
+<button id="devotional-toggle" type="button" aria-label="Play Ek Onkar devotional music" aria-pressed="false" hidden>
+ <svg class="audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>
+ <svg class="audio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+ <span id="devotional-label">ੴ Music off</span>
+</button>
+<script>
+(function(){
+ 'use strict';
+ const audio=document.getElementById('devotional-audio');
+ const toggle=document.getElementById('devotional-toggle');
+ const label=document.getElementById('devotional-label');
+ const welcome=document.getElementById('welcome');
+ let wantsMusic=true, pending=false, generation=0, fadeFrame=0;
+ let fading=false;
+ function render(){
+   const active=pending || !audio.paused;
+   toggle.setAttribute('aria-pressed',String(active));
+   toggle.setAttribute('aria-label',active?'Pause Ek Onkar devotional music':'Play Ek Onkar devotional music');
+   label.textContent=active?'ੴ Music on':'ੴ Music off';
+ }
+ function cancelFade(){cancelAnimationFrame(fadeFrame);fading=false;}
+ function fadeIn(){
+   if(fading)return;
+   fading=true;
+   const start=performance.now(), initial=audio.volume;
+   function step(now){
+     if(audio.paused){fading=false;return;}
+     const f=Math.min(1,(now-start)/5000);
+     try{audio.volume=initial+(.4-initial)*f;}catch(_){}
+     if(f<1)fadeFrame=requestAnimationFrame(step);else fading=false;
+   }
+   fadeFrame=requestAnimationFrame(step);
+ }
+ function stop(){
+   wantsMusic=false;generation++;pending=false;cancelFade();audio.pause();render();
+ }
+ function start(force){
+   if(!wantsMusic || (!force && pending) || (!audio.paused && !pending))return;
+   const current=++generation;
+   pending=true;
+   // Do not mute the initial attempt: request actual audible autoplay.
+   try{audio.volume=.12;}catch(_){}
+   render();
+   function failed(){if(current!==generation)return;pending=false;render();}
+   try{
+     const promise=audio.play();
+     if(promise && typeof promise.then==='function')promise.then(function(){
+       if(current!==generation)return;
+       pending=false;render();
+     },failed);
+   }catch(_){failed();}
+ }
+ function firstInteraction(event){
+   if(!event.isTrusted || toggle.contains(event.target) || !wantsMusic)return;
+   if(audio.paused || pending)start(true);
+ }
+ // Click also covers touch activation and both introduction buttons.
+ document.addEventListener('click',firstInteraction,true);
+ document.addEventListener('keydown',firstInteraction,true);
+ document.addEventListener('pointerup',firstInteraction,true);
+ toggle.addEventListener('click',function(){
+   if(pending || !audio.paused){stop();}else{wantsMusic=true;start(true);}
+ });
+ audio.addEventListener('playing',function(){pending=false;render();if(wantsMusic)fadeIn();else audio.pause();});
+ audio.addEventListener('pause',function(){if(audio.paused){pending=false;cancelFade();render();}});
+ audio.addEventListener('error',function(){generation++;pending=false;cancelFade();render();});
+ function reveal(){toggle.hidden=false;render();}
+ welcome.addEventListener('close',reveal);
+ document.addEventListener('DOMContentLoaded',function(){if(!welcome.open)reveal();});
+ // Attempt playback on every new page visit. If blocked, retry on interaction.
+ start(false);
+})();
+</script>
+
 </body></html>
