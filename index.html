@@ -32,7 +32,9 @@
 <style>
 #rsvp{max-width:760px;margin:30px auto 0;padding:30px 24px 24px;border:3px double #cba36a;border-radius:11px;background:radial-gradient(ellipse at top,#472638,#291625 75%);box-shadow:0 10px 30px #0003;scroll-margin-top:18px}
 #rsvp .rsvp-seal{font-size:40px;line-height:1.4;color:#e8c68a;margin-bottom:10px}#rsvp h2{color:#f1d39a}#rsvp .rsvp-copy{color:#f4e4d1;max-width:480px;margin:12px auto 20px;font-style:italic}#rsvp .rsvp-links{display:grid;gap:12px;max-width:360px;margin:22px auto 18px}#rsvp .rsvp-contact{display:flex;align-items:center;justify-content:center;min-height:44px;padding:12px;border:1px solid #bd965e;color:#f3d7a3;border-radius:4px;text-decoration:none;font:500 14px/1.4 system-ui,sans-serif}#rsvp .rsvp-small{color:#d8bb95;font:12px/1.6 system-ui,sans-serif}#rsvp .rsvp-blessing{color:#dfbd80;font-style:italic;margin:14px auto 0}@media(max-width:780px){#rsvp{margin-left:16px;margin-right:16px}}
-#rsvp .rsvp-embed{margin:20px auto 0;max-width:650px}#rsvp .rsvp-embed iframe{display:block;width:100%;height:918px;border:0;border-radius:8px;background:#fff;color-scheme:light}#rsvp .rsvp-fallback{display:block;margin:12px auto;color:#e8c68a;font:13px/1.5 system-ui,sans-serif;text-decoration:underline}#rsvp .rsvp-embed-note{color:#e7d5c1;font:13px/1.6 system-ui,sans-serif;margin:0 auto 12px} @media(max-width:480px){#rsvp{padding:24px 12px 20px}#rsvp .rsvp-embed iframe{height:1000px}}
+#rsvp .attendance-intro{max-width:490px;margin:20px auto;color:#ead7c3;font:15px/1.6 system-ui,sans-serif}
+#rsvp .attendance-form{max-width:520px;margin:22px auto 0;padding:clamp(18px,4vw,28px);text-align:left;border:1px solid #a98152;border-radius:12px;background:linear-gradient(150deg,#482838,#321b2b);box-shadow:0 6px 24px #160d1770;color:#f5e6d4;font:15px/1.5 system-ui,sans-serif;box-sizing:border-box}
+#rsvp .attendance-form *{box-sizing:border-box}#rsvp .attendance-form label,#rsvp .attendance-form legend{color:#f4ddb4;font-weight:600;font-size:15px}#rsvp .field-label{display:block;margin:0 0 9px}#rsvp .attendance-form input[type=text]{display:block;width:100%;min-height:50px;padding:12px 14px;background:#291625;color:#fff0d8;border:1px solid #9e7956;border-radius:7px;font:inherit}#rsvp input::placeholder{color:#bca495}#rsvp .attendance-form fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}#rsvp .attendance-form legend{margin-bottom:10px;padding:0}#rsvp .attendance-choice{display:flex;gap:12px;align-items:center;border:1px solid #96714d;padding:13px 14px;margin:9px 0;border-radius:7px;min-height:50px;background:#291625;cursor:pointer}#rsvp .attendance-choice:has(input:checked){border-color:#e8c68a;background:#644435;box-shadow:inset 0 0 0 1px #e8c68a}#rsvp .attendance-choice input{accent-color:#e8c68a;width:20px;height:20px;margin:0;flex:none}#rsvp .attendance-choice span{color:#fff1dd;font-weight:400}#rsvp .count-field{margin-top:23px}#rsvp .guest-stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid #9e7956;border-radius:7px;background:#291625;max-width:230px;margin:0 auto}#rsvp .guest-stepper button{width:55px;min-height:48px;border:0;background:transparent;color:#f1d39a;font:24px/1 system-ui;cursor:pointer}#rsvp .guest-stepper input{width:76px;min-height:48px;text-align:center;color:#f5dfb8;background:transparent;border:0;font:600 22px/1.2 system-ui;appearance:textfield}#rsvp .guest-stepper input::-webkit-inner-spin-button,#rsvp .guest-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}#rsvp .guest-stepper:has(input:disabled){opacity:.5}#rsvp [hidden]{display:none!important}#rsvp .attendance-submit{width:100%;min-height:52px;margin:22px 0 8px;padding:13px 10px;background:linear-gradient(120deg,#eed09a,#cc9f60);border:1px solid #f3d5a1;border-radius:7px;color:#291625;font:700 16px/1.4 system-ui;cursor:pointer}#rsvp .attendance-submit:disabled{opacity:.6;cursor:wait}#rsvp .attendance-form :focus-visible{outline:2px solid #ffdfa0;outline-offset:3px}#rsvp .attendance-hint{color:#d5bfa7;font-size:12px;text-align:center;margin:6px 0 0}#rsvp .attendance-message{font-size:14px;text-align:center;color:#f4d7a2;margin:14px 0 0}#rsvp .attendance-message[data-error=true]{color:#ffb8ac}#rsvp .attendance-thanks{text-align:center;padding:15px 0}#rsvp .attendance-thanks h3{font:600 24px Georgia,serif;color:#f1d39a;margin:12px 0}#rsvp .rsvp-fallback{display:block;margin:12px auto;color:#e8c68a;font:13px/1.5 system-ui,sans-serif;text-decoration:underline}#rsvp .attendance-form iframe{display:none} @media(max-width:480px){#rsvp{padding:24px 12px 20px}#rsvp .attendance-form{padding:18px 14px}}
 </style>
 </head>
 <body>
@@ -60,7 +62,24 @@
  <section class="paper venue" id="venue"><p class="eyebrow">WITH LOVE, AT</p><h2>Kailasham<br>Bungalow 36</h2><address>Phase 1, Golden City, Jatkhedi<br>Hoshangabad Road, Bhopal</address><a class="darkbtn" href="https://maps.app.goo.gl/VEfz3PSfzcr5ZcDo7?g_st=ic" target="_blank" rel="noopener noreferrer">Get Directions ↗</a><button class="plainlink js-only" data-copy="address" hidden>Copy Address</button></section>
  <section id="rsvp" aria-labelledby="rsvp-title">
  <div class="rsvp-seal" aria-hidden="true">ੴ</div><p class="eyebrow">WITH LOVE &amp; DEVOTION</p><h2 id="rsvp-title">Will you be joining us?</h2><p class="rsvp-copy">We look forward to sharing Guru Ji’s divine blessings with you and your family.</p><div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
- <div class="rsvp-embed" id="rsvp-embed"><p class="rsvp-embed-note">Please let us know below if you and your family will be attending, so we can make the necessary arrangements. One response per family or group is enough.</p><iframe id="rsvp-frame" title="Kailasham Satsang attendance confirmation form" src="https://docs.google.com/forms/d/e/1FAIpQLSfanjkZLU1KGwPgDtUM2sllmqQ6joD1JE-JQwnP1KRF_nFdag/viewform?embedded=true" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">Loading attendance form…</iframe><a class="rsvp-fallback" href="https://forms.gle/52x7oN82HyYn3CJw8" target="_blank" rel="noopener noreferrer">Form not loading? Open the attendance form separately ↗</a></div>
+ <p class="attendance-intro">Please let us know if you and your family will be attending, so we can make the necessary arrangements.</p>
+ <form id="attendance-form" class="attendance-form" method="post" target="attendance-result">
+ <div id="attendance-fields">
+ <label class="field-label" for="guest-name">Your name / family name</label>
+ <input id="guest-name" name="guestName" type="text" maxlength="100" autocomplete="name" placeholder="Enter your name" required>
+ <fieldset><legend>Will you be joining us?</legend>
+ <label class="attendance-choice"><input type="radio" name="attendance" value="Blessed to attend" required><span>🙏 &nbsp; Blessed to attend</span></label>
+ <label class="attendance-choice"><input type="radio" name="attendance" value="Will try to attend"><span>🌸 &nbsp; Will try to attend</span></label>
+ <label class="attendance-choice"><input type="radio" name="attendance" value="With you in spirit"><span>With you in spirit</span></label></fieldset>
+ <div class="count-field" id="guest-count-field"><label class="field-label" for="guest-count">Total attendees (including yourself)</label><div class="guest-stepper"><button type="button" id="guest-minus" aria-label="Decrease attendees">−</button><input id="guest-count" name="guestCount" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required><button type="button" id="guest-plus" aria-label="Increase attendees">+</button></div></div>
+ <input type="hidden" name="requestId" id="request-id"><input type="hidden" name="source" value="kailasham-invite">
+ <button class="attendance-submit" id="attendance-submit" type="submit">Submit attendance</button>
+ <p class="attendance-hint">One response per family or group. Shared only with the hosts.</p>
+ </div><p id="attendance-message" class="attendance-message" role="status" aria-live="polite" hidden></p>
+ <div id="attendance-thanks" class="attendance-thanks" hidden><span aria-hidden="true" style="font-size:32px">🙏</span><h3>Shukrana Guru Ji</h3><p>Your response has been received. May all beings be happy.</p></div>
+ <iframe name="attendance-result" title="Attendance submission result" hidden></iframe>
+ </form>
+ <a id="attendance-fallback" class="rsvp-fallback" href="https://forms.gle/52x7oN82HyYn3CJw8" target="_blank" rel="noopener noreferrer" hidden>Having trouble? Use the alternate attendance form ↗</a>
  <div class="rsvp-links"><a id="rsvp-whatsapp-link" class="rsvp-contact" href="https://wa.me/919425173454?text=Jai+Guru+Ji+%F0%9F%99%8F+I+have+a+question+about+the+Kailasham+Satsang+on+22+December." target="_blank" rel="noopener noreferrer">Contact Sewadaar on WhatsApp ↗</a></div>
  <p class="rsvp-small">For any questions, please contact the Sewadaar on WhatsApp.</p><p class="rsvp-blessing">Jai Guru Ji</p></section>
  <section class="message closing"><p>Invited by Gurujii Sangat<br>Sewadaar – Gurujii Sangat</p><div class="ornament" aria-hidden="true"><span></span>❦<span></span></div><h2>May all beings be happy</h2><p>Jai Guru Ji<br>Shukrana Guru Ji</p><button class="gold js-only" data-share hidden>Share Invitation</button><button class="subtle js-only" data-whatsapp hidden>Share on WhatsApp</button><button class="subtle js-only" data-copy="link" hidden>Copy Invitation Link</button><a class="subtle" href="assets/invitation.jpg" download="Guru-Ji-Satsang-Invitation.jpg">Download Invitation Card</a></section>
@@ -144,4 +163,31 @@
 </script>
 
 
+<script>
+(function(){
+ const endpoint='https://script.google.com/macros/s/AKfycbxd4DIYmyK8b65mWC_BkYt1z-_kY85peBxQ7U8UvwB5r85t40CoPfApThxVU7ffZUHQ_g/exec';
+ const form=document.getElementById('attendance-form'), name=document.getElementById('guest-name'), count=document.getElementById('guest-count'), minus=document.getElementById('guest-minus'), plus=document.getElementById('guest-plus'), submit=document.getElementById('attendance-submit'), message=document.getElementById('attendance-message'), fallback=document.getElementById('attendance-fallback');
+ const request=document.getElementById('request-id');
+ let pending=false, timer, requestId='', lastPayload='';
+ function show(text,error){message.hidden=false;message.textContent=text;message.dataset.error=String(error);}
+ function selection(){return form.querySelector('input[name=attendance]:checked')?.value||'';}
+ function updateCount(){const no=selection()==='With you in spirit';count.min=no?'0':'1';count.value=no?'0':String(Math.max(1,Number(count.value)||1));count.readOnly=no;minus.disabled=plus.disabled=no;document.getElementById('guest-count-field').hidden=no;}
+ form.querySelectorAll('input[name=attendance]').forEach(e=>e.addEventListener('change',updateCount));
+ minus.addEventListener('click',()=>count.value=String(Math.max(1,(Number(count.value)||1)-1)));
+ plus.addEventListener('click',()=>count.value=String(Math.min(999,(Number(count.value)||1)+1)));
+ function fail(text){clearTimeout(timer);pending=false;submit.disabled=false;submit.textContent='Submit attendance';show(text,true);fallback.hidden=false;}
+ form.addEventListener('submit',function(e){e.preventDefault();if(pending)return;name.value=name.value.trim();if(!form.reportValidity())return;
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)){fail('The attendance service is not connected yet. Please use the alternate form.');return;}
+ const payload=JSON.stringify([name.value,selection(),count.value]);
+ if(payload!==lastPayload||!requestId){requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');lastPayload=payload;}
+ request.value=requestId;form.action=endpoint;pending=true;submit.disabled=true;submit.textContent='Sending…';fallback.hidden=true;show('Sending your response…',false);
+ timer=setTimeout(()=>fail('We could not confirm that your response was saved. Please retry once, or contact the Sewadaar before submitting again.'),35000);
+ HTMLFormElement.prototype.submit.call(form);
+ });
+ window.addEventListener('message',function(e){if(!/^https:\/\/([a-z0-9-]+\.)?(script\.googleusercontent\.com|googleusercontent\.com|script\.google\.com)$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='kailasham-attendance-result'||d.requestId!==requestId||!requestId)return;
+ if(d.ok===true){clearTimeout(timer);pending=false;message.hidden=true;fallback.hidden=true;document.getElementById('attendance-fields').hidden=true;document.getElementById('attendance-thanks').hidden=false;}
+ else if(pending)fail('Your response could not be confirmed. Please retry or contact the Sewadaar.');
+ });
+})();
+</script>
 </body></html>
